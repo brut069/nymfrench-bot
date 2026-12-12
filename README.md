@@ -62,7 +62,7 @@ sans intervention d'un admin :
 
 1. `/ajouter` (dans le groupe, le bot renvoie vers la discussion privée)
 2. le bot demande **le numéro du nœud** (node id, visible sur
-   [l'explorateur](https://explorer.nym.spectredao.net)) et affiche sa fiche
+   [l'explorateur officiel](https://nym.com/explorer)) et affiche sa fiche
 3. le bot demande **le pseudo Telegram** à afficher
 4. le nœud apparaît aussitôt dans `/nodes`
 
