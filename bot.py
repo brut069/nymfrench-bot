@@ -164,6 +164,13 @@ class TelegramBot:
         else:
             lignes.append(f"⚖️ Saturation : {STATE_ERROR} indisponible")
 
+        version, retard = etat.get("version"), etat.get("versions_retard")
+        if version or retard is not None:
+            etat_maj = ("✅ à jour" if retard == 0 else
+                        f"⚠️ {retard} version{'s' if retard > 1 else ''} de retard" if retard
+                        else "❔ non évalué")    # le réseau ne note plus ce nœud
+            lignes.append("🧩 Version " + " — ".join(x for x in (_e(version or "?"), etat_maj) if x))
+
         if etat.get("idkey"):
             lignes.append(f"🔑 <code>{_e(etat['idkey'])}</code>")
         lignes.append(f'🔎 <a href="{_e(etat["explorer"])}">Explorer</a> (nœud #{etat["node_id"]})')

@@ -24,6 +24,7 @@ Pour chaque nœud :
 👤 @zBlaxx
 📍 Strasbourg 🇫🇷
 ⚖️ Saturation : 100.00 % — 🟥 saturé
+🧩 Version 1.46.0 — ✅ à jour
 🔑 2uU2uYg37PVwSDWTJFR537bwnystTyJUy3BjuXHkc4GR
 🔎 Explorer (nœud #33)
 ```
@@ -32,11 +33,18 @@ Pour chaque nœud :
 - 🟥 **saturé** : 99 % ou plus, une nouvelle délégation ne rapporterait plus rien ;
 - 🟨 **indisponible** : la saturation n'a pas pu être lue (API momentanément muette).
 
+Version du nœud :
+
+- ✅ **à jour** : selon le réseau Nym, qui ne compte une nouvelle version comme référence
+  que quelques jours après sa sortie (un nœud qui suit vite n'est jamais en retard) ;
+- ⚠️ **N versions de retard** : l'opérateur doit mettre à jour, le nœud est pénalisé ;
+- ❔ **non évalué** : le réseau ne note plus ce nœud (souvent un nœud arrêté).
+
 Toutes ces informations sont lues automatiquement (cache de 5 minutes) :
 
 | Donnée | Source |
 | :--- | :--- |
-| nom du nœud (celui choisi par l'opérateur), lieu (ville, drapeau) | [Spectre](https://explorer.nym.spectredao.net) |
+| nom du nœud (celui choisi par l'opérateur), lieu (ville, drapeau), version et retard | [Spectre](https://explorer.nym.spectredao.net) |
 | saturation | API Nym `nym-nodes/stake-saturation` |
 | identity key | API Nym `nym-nodes/bonded` |
 | lien vers l'explorateur | `explorer.nym.spectredao.net/nodes/<node_id>` |

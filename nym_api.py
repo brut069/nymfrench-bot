@@ -7,7 +7,8 @@ SOURCES
 -------
 - API officielle Nym : `nym-nodes/bonded` (node_id ↔ clé d'identité),
   `nym-nodes/stake-saturation/{id}`.
-- Spectre (facultatif) : nom choisi par l'opérateur (moniker), ville, pays.
+- Spectre (facultatif) : nom choisi par l'opérateur (moniker), ville, pays,
+  version installée et nombre de versions de retard.
 
 ROBUSTESSE
 ----------
@@ -77,10 +78,16 @@ def _reduire_bonded(data: dict) -> dict[int, Optional[str]]:
 def _reduire_spectre(data: dict) -> dict:
     geo = (data or {}).get("geoip") or {}
     moniker = ((data or {}).get("self_description") or {}).get("moniker")
+    build = ((data or {}).get("description") or {}).get("build_information") or {}
+    retard = (data or {}).get("versions_behind")
     return {
         "moniker": str(moniker).strip()[:100] or None if moniker else None,
         "ville": geo.get("city"),
         "pays": geo.get("country"),
+        "version": build.get("build_version"),
+        # Retard compté par le réseau Nym : la version de référence n'avance que
+        # quelques jours après une release, un nœud qui suit vite reste « à jour ».
+        "versions_retard": retard if isinstance(retard, int) else None,
     }
 
 
@@ -99,6 +106,8 @@ async def _noeud(client: httpx.AsyncClient, ref, nid: int, idkey: Optional[str])
         "moniker": sp.get("moniker"),
         "ville": sp.get("ville"),
         "pays": sp.get("pays"),
+        "version": sp.get("version"),
+        "versions_retard": sp.get("versions_retard"),
         "saturation": _float((saturation or {}).get("saturation")),
         "explorer": EXPLORER_URL.format(node_id=nid),
     }
