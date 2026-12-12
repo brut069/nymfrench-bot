@@ -153,9 +153,9 @@ class TelegramBot:
         if users:
             lignes.append("👤 " + ", ".join(f"@{_e(u)}" for u in users))
 
-        lieu = " ".join(x for x in (_e(etat.get("ville") or ""), Utils.flag(etat.get("pays"))) if x)
-        if lieu:
-            lignes.append(f"📍 {lieu}")
+        pays = Utils.pays(etat.get("pays"))
+        if pays:
+            lignes.append(f"📍 {pays}")
 
         sat = etat.get("saturation")
         if sat is not None:

@@ -22,7 +22,7 @@ Pour chaque nœud :
 ```
 🌐 Node4u #1 | France 🇫🇷
 👤 @zBlaxx
-📍 Strasbourg 🇫🇷
+📍 🇫🇷 France
 ⚖️ Saturation : 100.00 % — 🟥 saturé
 🧩 Version 1.46.0 — ✅ à jour
 🔑 2uU2uYg37PVwSDWTJFR537bwnystTyJUy3BjuXHkc4GR
@@ -44,13 +44,16 @@ Toutes ces informations sont lues automatiquement (cache de 5 minutes) :
 
 | Donnée | Source |
 | :--- | :--- |
-| nom du nœud (celui choisi par l'opérateur), lieu (ville, drapeau), version et retard | [Spectre](https://explorer.nym.spectredao.net) |
+| nom du nœud (choisi par l'opérateur) | le nœud lui-même (`/api/v1/description`), à défaut [Spectre](https://explorer.nym.spectredao.net) |
+| pays (déclaré par l'opérateur), version | API Nym `nym-nodes/described` |
+| versions de retard | API Nym `nym-nodes/annotation` |
 | saturation | API Nym `nym-nodes/stake-saturation` |
 | identity key | API Nym `nym-nodes/bonded` |
-| lien vers l'explorateur | `explorer.nym.spectredao.net/nodes/<node_id>` |
+| lien vers l'explorateur | explorateur officiel `nym.com/explorer/nym-node/<node_id>` |
 
-Le nom et le lieu viennent de Spectre : après la migration d'un nœud, ils peuvent
-garder l'ancienne valeur quelque temps, puis se corrigent seuls.
+Tout vient de l'API officielle de Nym, sauf le nom d'un nœud qui ne répond pas lui-même :
+il est alors pris chez Spectre. Si Spectre disparaît, ces nœuds-là s'affichent avec le
+nom écrit dans `nodes.json`, ou « Nœud #N ».
 
 ## Ajouter son nœud
 
