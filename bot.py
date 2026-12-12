@@ -170,7 +170,13 @@ class TelegramBot:
             if introuvables:
                 logger.warning("Nœuds introuvables sur le réseau (plus bondés ?) : %s",
                                ", ".join(introuvables))
-            blocs = [self.formatNode(en, et) for en, et in zip(entrees, etats) if et["trouve"]]
+            # Un même nœud peut figurer par son numéro et par sa clé d'identité
+            # (anciennes listes) : la première occurrence l'emporte.
+            vus, blocs = set(), []
+            for en, et in zip(entrees, etats):
+                if et["trouve"] and et["node_id"] not in vus:
+                    vus.add(et["node_id"])
+                    blocs.append(self.formatNode(en, et))
             if not blocs:
                 blocs.append("Aucun nœud de la liste n'est actuellement bondé sur le réseau Nym.")
 

@@ -19,12 +19,12 @@ leur saturation à jour, pour aider à choisir où déléguer.
 Pour chaque nœud :
 
 ```
-🌐 Node4u #2 | Canada 🇨🇦
+🌐 Node4u #1 | France 🇫🇷
 👤 @zBlaxx
-📍 Beauharnois 🇨🇦
-⚖️ Saturation : 99.33 % — 🟥 saturé
-🔑 6rC5rmY3bUi5djsuK9LEDTgYZKmxVZ2vkvGox2H77pq2
-🔎 Explorer (nœud #867)
+📍 Strasbourg 🇫🇷
+⚖️ Saturation : 100.00 % — 🟥 saturé
+🔑 2uU2uYg37PVwSDWTJFR537bwnystTyJUy3BjuXHkc4GR
+🔎 Explorer (nœud #33)
 ```
 
 - 🟩 **délégations ouvertes** : saturation sous 99 %, il reste de la place pour déléguer ;
@@ -65,9 +65,9 @@ Un nœud qui n'est plus bondé disparaît du message (il est signalé dans les l
 
 [nodes.json](data/nodes.json) garde la liste tenue à la main, versionnée dans git :
 une ligne `{ "user": "@pseudo", "node_id": 1234 }` sous `nodes` (facultatif : `name`,
-affiché seulement si le nœud ne publie pas de nom). Les anciennes listes `mixnodes` et
-`gateways`, avec `idkey` (clé d'identité) au lieu de `node_id`, sont toujours lues.
-Ces nœuds ne peuvent pas être retirés avec `/retirer`.
+affiché seulement si le nœud ne publie pas de nom). Ces nœuds ne peuvent pas être
+retirés avec `/retirer`. Un nœud qui n'est plus bondé peut rester dans la liste : il
+n'est simplement plus affiché.
 
 Les nœuds inscrits avec `/ajouter` sont dans un fichier à part, écrit par le bot :
 `state/inscrits.json` (volume Docker `state`, hors git).

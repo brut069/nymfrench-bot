@@ -1,95 +1,30 @@
 {
-"links":[
+"links": [
   {
     "description": "Comment déléguer",
-   "link": "https://medium.com/notrustverify/vous-voulez-d%C3%A9l%C3%A9guer-sur-nym-voici-comment-choisir-un-mixnode-pour-d%C3%A9l%C3%A9guer-ses-nym-96c3b2b31de0"
+    "link": "https://medium.com/notrustverify/vous-voulez-d%C3%A9l%C3%A9guer-sur-nym-voici-comment-choisir-un-mixnode-pour-d%C3%A9l%C3%A9guer-ses-nym-96c3b2b31de0"
   }
 ],
 "nodes": [
+  { "user": "@NoTrustVerify", "node_id": 255 },
+  { "user": "@NoTrustVerify", "node_id": 97 },
+  { "user": "@NoTrustVerify", "node_id": 774 },
+  { "user": "@alexbfr", "node_id": 217 },
+  { "user": "@alexbfr", "node_id": 1041 },
+  { "user": "@alexbfr", "node_id": 1391 },
+  { "user": "@RemiStrasser", "node_id": 9 },
+  { "user": "@RemiStrasser", "node_id": 313 },
+  { "user": "@lebeckk", "node_id": 184 },
+  { "user": "@ketominer", "node_id": 336 },
+  { "user": "@drkilljs", "node_id": 482, "name": "🇩🇪 Düsseldorf" },
   { "user": "@zBlaxx", "node_id": 33 },
+  { "user": "@Jerem1802", "node_id": 223 },
   { "user": "@zBlaxx", "node_id": 867 },
+  { "user": "@JEROMEHTO", "node_id": 606 },
+  { "user": "@e_roshimat", "node_id": 2149 },
+  { "user": "@JEROMEHTO", "node_id": 1527 },
   { "user": "@zBlaxx", "node_id": 1682 },
+  { "user": "@judemont", "node_id": 1876 },
   { "user": "@zBlaxx", "node_id": 2561 }
-],
-"mixnodes": [
-  {
-    "idkey": "APxUbCmGp4K9qDzvwVADJFNu8S3JV1AJBw7q6bS5KN9E",
-    "user": ["Oheka","cgi_bin"],
-    "name": "nym.notrustverify.ch - 🇨🇭Zurich"
-  },
-  {
-    "idkey": "4yRfauFzZnejJhG2FACTVQ7UnYEcFUYw3HzXrmuwLMaR",
-    "user": ["Notrustverify"],
-    "name": "nym.notrustverify.ch - 🇨🇭Genève"
-  },
-  {
-    "idkey": "B63yxdf92RdjwEeUFouxU4x5gRpWXKorT51px8EbpQvJ",
-    "user": ["Oheka","cgi_bin"],
-    "name": "nym.notrustverify.ch - 🇨🇭Genève"
-  },
-  {
-    "idkey": "93SM33b2hxtaf4FU1myHjQkfswQ2rsyFjRV5gLFjD41X",
-    "user": ["alexbfr"],
-    "name": "🇺🇸 New-York"
-  },
-  {
-    "idkey": "D58EM1Sb69tDpJBtUB4LevwyN28AMTFaqjsM8p8NhNpE",
-    "user":["n0bra1in"],
-    "name": "🇫🇷 Paris"
-  },
-  {
-    "idkey": "29Q3jp7DN1ER82DcBFXo6v6hvWpKtvnP7SEmcmPJ8E9E",
-    "user": ["RemiStrasser"],
-    "name": "🇬🇧 Londres"
-  },
-  {
-    "idkey": "CRJwf7MhagEmKjP42Co5PAM2UxeX7F5CHYCZ6FshrhUv",
-    "user": ["RemiStrasser"],
-    "name": "🇬🇧 Londres"
-  },
-  {
-    "idkey": "7w5dJR14ZqfBnnqVyyPY3XPwfpVZrFvLkXYHNHR7GXDg",
-    "user": ["lebeckk"],
-    "name": "mynixnode.com - 🇨🇭Zurich "
-  },
-  {
-    "idkey": "4nb36LzsEhxeZp4TCV3VDzxVwqL1JQNpKixqVELtqZ8e",
-    "user": ["tholgd"],
-    "name": "🇫🇷 Paris"
-  },
-  {
-    "idkey": "D5jBtaNaZx2jn7111tBSA362KzvBHU9jXKMYYngHmEVb",
-    "user": ["ketominer"],
-    "name": "🇫🇷 Paris"
-  },
-  {
-    "idkey": "HPmsQj4fNoDocYAVhyZqqQSWVrawBZj3CJw2gJNEC55D",
-    "user": ["drkilljs"],
-    "name": "🇩🇪 Düsseldorf"
-  }
-  ],
-  "gateways": [
-    {
-      "idkey":
-      "EBT8jTD8o4tKng2NXrrcrzVhJiBnKpT1bJy5CMeArt2w",
-      "user": [
-        "Notrustverify"
-      ],
-      "name": "nym.notrustverify.ch - \uD83C\uDDE8\uD83C\uDDEDZürich"
-    },
-    {
-      "idkey":
-      "EEyq16v63aotPBCepxUpCgAojrNasZ6Hk1PjpRyBAdEp",
-      "user": ["RemiStrasser"],
-      "name": "\uD83C\uDDEC\uD83C\uDDE7Londres"
-    },
-     {
-      "idkey":
-      "ERFGo6CbzLe51EZUgGJoYg2zsYnVXVVfLyB5CZ8P9vsU",
-      "user": [
-        "Notrustverify"
-      ],
-      "name": "nym.notrustverify.ch - \uD83C\uDDF8\uD83C\uDDECSingapore"
-    }
-  ]
+]
 }
