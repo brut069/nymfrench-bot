@@ -27,6 +27,31 @@ TELEGRAM_MAX = 4000          # limite Telegram : 4096 caractères par message
 SANS_APERCU = LinkPreviewOptions(is_disabled=True)
 COMMUNAUTE = '<a href="https://t.me/nymfrench">communauté francophone</a>'
 
+# Guide de délégation (/deleguer). Sources : nym.com/wallet et
+# nym.com/docs/operators/tokenomics/mixnet-rewards (relus le 2026-12-12).
+GUIDE_DELEGATION = (
+    "<b>🤝 Déléguer ses NYM à un nœud de la communauté</b>\n\n"
+    "<b>1. Le wallet</b> : installe le <a href=\"https://nym.com/wallet\">wallet Nym</a>. "
+    "Il faut des NYM <i>natifs</i> : des NYM ERC-20 (Ethereum) doivent d'abord être "
+    "transférés (bridge) sur le réseau Nym.\n\n"
+    "<b>2. Choisir un nœud</b> avec /nodes :\n"
+    "• 🟩 <b>délégations ouvertes</b> : saturation sous 99 %. Au-delà de 100 %, les "
+    "récompenses de tous les délégants baissent : évite les nœuds 🟥 saturés ;\n"
+    "• une bonne <b>performance</b> compte : un nœud peu fiable est moins souvent "
+    "sélectionné, donc moins récompensé ;\n"
+    "• une <b>marge opérateur</b> plus basse laisse plus de récompenses aux délégants "
+    "(visible sur l'explorateur 🔎) ;\n"
+    "• <b>répartir</b> sur plusieurs nœuds limite le risque.\n\n"
+    "<b>3. Déléguer</b> : touche l'identity key 🔑 du nœud pour la copier, puis dans le "
+    "wallet : <i>Delegate</i>, colle la clé, indique le montant et confirme (petits frais "
+    "de transaction). La délégation prend effet à l'epoch suivante, environ 1 h.\n\n"
+    "<b>4. Les récompenses</b> s'accumulent : <i>Redeem</i> pour les récupérer, "
+    "<i>Compound</i> pour les re-déléguer (à faire soi-même). Garde quelques NYM pour "
+    "payer les frais d'un retrait plus tard.\n\n"
+    "Pour aller plus loin : <a href=\"https://nym.com/docs/operators/tokenomics/mixnet-rewards\">"
+    "calcul des récompenses</a> (doc Nym, en anglais)."
+)
+
 
 def _e(v) -> str:
     return html.escape(str(v), quote=False)
@@ -59,6 +84,7 @@ class TelegramBot:
         self.app.add_handler(CommandHandler(["ajouter", "retirer"], self.en_prive, filters=~PRIVE))
         self.app.add_handler(CommandHandler("start", self.start))
         self.app.add_handler(CommandHandler("help", self.help))
+        self.app.add_handler(CommandHandler(["deleguer", "delegate"], self.deleguer))
         self.app.add_handler(CommandHandler(["nodes", "n", "mixnodes", "m"], self.getNodes))
         self.app.add_error_handler(self.erreur)
 
@@ -70,6 +96,7 @@ class TelegramBot:
     async def _post_init(app: Application):
         await app.bot.set_my_commands([
             BotCommand("nodes", "Nœuds de la communauté francophone"),
+            BotCommand("deleguer", "Comment déléguer ses NYM"),
             BotCommand("ajouter", "Inscrire mon nœud"),
             BotCommand("retirer", "Retirer mon nœud"),
             BotCommand("help", "Aide"),
@@ -157,8 +184,8 @@ class TelegramBot:
         return "\n".join(f'🔗 <a href="{_e(l["link"])}">{_e(l["description"])}</a>'
                          for l in liste.get("links") or [] if l.get("link"))
 
-    async def blocs(self) -> list[str]:
-        """Message découpé en blocs (sections, nœuds, liens)."""
+    async def blocs(self, bot_username: str | None = None) -> list[str]:
+        """Message découpé en blocs (nœuds, puis pied de message)."""
         self.charger_liste()
         entrees = self.entrees()
         etats, reseau_lu = await nym_api.etat_des_noeuds([e["ref"] for e in entrees])
@@ -180,9 +207,15 @@ class TelegramBot:
             if not blocs:
                 blocs.append("Aucun nœud de la liste n'est actuellement bondé sur le réseau Nym.")
 
+        pied = ["💡 Comment déléguer : /deleguer"]
+        if bot_username:
+            # Lien profond : ouvre la discussion privée et lance /ajouter.
+            pied.append(f'🛰️ Tu es opérateur ? <a href="https://t.me/{_e(bot_username)}?start=ajouter">'
+                        "Inscris ton nœud</a>")
         liens = self.formatLinks(self.liste)
         if liens:
-            blocs.append(liens)
+            pied.append(liens)
+        blocs.append("\n".join(pied))
         return blocs
 
     @staticmethod
@@ -201,7 +234,7 @@ class TelegramBot:
 
     async def envoyer(self, update: Update, context: ContextTypes.DEFAULT_TYPE, entete: str = ""):
         await context.bot.send_chat_action(update.effective_chat.id, ChatAction.TYPING)
-        blocs = await self.blocs()
+        blocs = await self.blocs(context.bot.username)
         if entete:
             blocs.insert(0, entete)
         for message in self.decouper(blocs):
@@ -217,6 +250,7 @@ class TelegramBot:
         await update.effective_message.reply_text(
             "Commandes disponibles :\n"
             "/nodes (ou /n, /mixnodes, /m) - nœuds de la communauté, avec leur saturation\n"
+            "/deleguer - comment déléguer ses NYM\n"
             "/ajouter - inscrire ton nœud (en privé avec le bot)\n"
             "/retirer 1234 - retirer un nœud que tu as inscrit\n"
             "/annuler - abandonner une inscription en cours\n"
@@ -224,6 +258,9 @@ class TelegramBot:
 
     async def getNodes(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
         await self.envoyer(update, context)
+
+    async def deleguer(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
+        await self.repondre(update, GUIDE_DELEGATION)
 
     # ── Inscription par l'opérateur (en privé) ──────────────────────────────
 

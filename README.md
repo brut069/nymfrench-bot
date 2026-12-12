@@ -8,6 +8,7 @@ leur saturation à jour, pour aider à choisir où déléguer.
 | Commande | Effet |
 | :--- | :--- |
 | `/nodes` (ou `/n`, `/mixnodes`, `/m`) | liste des nœuds de la communauté |
+| `/deleguer` | guide pour déléguer ses NYM (wallet, choix du nœud, récompenses) |
 | `/ajouter` | inscrire son nœud (en privé avec le bot) |
 | `/retirer 1234` | retirer un nœud qu'on a inscrit |
 | `/annuler` | abandonner une inscription en cours |
