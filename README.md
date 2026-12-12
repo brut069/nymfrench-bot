@@ -1,36 +1,80 @@
 # [Nym (French)](https://t.me/nymfrench) community Bot
 
-Commandes : `/nodes` (ou `/n`, `/mixnodes`, `/m`) et `/help`.
+Bot Telegram de la communauté Nym francophone : il liste les nœuds des membres, avec
+leur saturation à jour, pour aider à choisir où déléguer.
 
-## Ajouter un nœud
+## Commandes
 
-1. Fork du repo
-2. Modifier le fichier [nodes.json](data/nodes.json) et rajouter le nœud sous `nodes`,
-   avec deux informations seulement :
+| Commande | Effet |
+| :--- | :--- |
+| `/nodes` (ou `/n`, `/mixnodes`, `/m`) | liste des nœuds de la communauté |
+| `/ajouter` | inscrire son nœud (en privé avec le bot) |
+| `/retirer 1234` | retirer un nœud qu'on a inscrit |
+| `/annuler` | abandonner une inscription en cours |
+| `/start` | message d'accueil suivi de la liste |
+| `/help` | aide |
 
-  * `user` : pseudo Telegram (avec ou sans le `@`, ou une liste de pseudos)
-  * `node_id` : numéro du nœud
+## Ce que le bot affiche
 
-Par exemple :
-```json
-{ "user": "@mon_pseudo", "node_id": 867 },
+Pour chaque nœud :
+
+```
+🌐 Node4u #2 | Canada 🇨🇦
+👤 @zBlaxx
+📍 Beauharnois 🇨🇦
+⚖️ Saturation : 99.33 % — 🟥 saturé
+🔑 6rC5rmY3bUi5djsuK9LEDTgYZKmxVZ2vkvGox2H77pq2
+🔎 Explorer (nœud #867)
 ```
 
-Facultatif : `name`, utilisé seulement si le nœud ne publie pas de nom. Les anciennes
-entrées, avec `idkey` (clé d'identité) au lieu de `node_id`, sont toujours lues.
+- 🟩 **délégations ouvertes** : saturation sous 99 %, il reste de la place pour déléguer ;
+- 🟥 **saturé** : 99 % ou plus, une nouvelle délégation ne rapporterait plus rien ;
+- 🟨 **indisponible** : la saturation n'a pas pu être lue (API momentanément muette).
 
-Tout le reste est lu automatiquement à chaque commande (cache de 5 minutes) :
+Toutes ces informations sont lues automatiquement (cache de 5 minutes) :
 
 | Donnée | Source |
 | :--- | :--- |
-| nom du nœud (moniker), lieu (ville, drapeau) | [Spectre](https://explorer.nym.spectredao.net) |
-| saturation, délégations ouvertes ou saturé (≥ 99 %) | API Nym `nym-nodes/stake-saturation` |
+| nom du nœud (celui choisi par l'opérateur), lieu (ville, drapeau) | [Spectre](https://explorer.nym.spectredao.net) |
+| saturation | API Nym `nym-nodes/stake-saturation` |
 | identity key | API Nym `nym-nodes/bonded` |
 | lien vers l'explorateur | `explorer.nym.spectredao.net/nodes/<node_id>` |
 
-Un nœud qui n'est plus bondé n'apparaît plus dans le message (il est signalé dans
-les logs du bot). Les anciennes listes `mixnodes` et `gateways` sont toujours lues,
-à la suite de `nodes`.
+Le nom et le lieu viennent de Spectre : après la migration d'un nœud, ils peuvent
+garder l'ancienne valeur quelque temps, puis se corrigent seuls.
 
-`nodes.json` est relu à chaque commande : pas besoin de redémarrer le bot après
-une modification.
+## Ajouter son nœud
+
+L'opérateur s'inscrit lui-même, **en discussion privée avec le bot**, sans GitHub et
+sans intervention d'un admin :
+
+1. `/ajouter` (dans le groupe, le bot renvoie vers la discussion privée)
+2. le bot demande **le numéro du nœud** (node id, visible sur
+   [l'explorateur](https://explorer.nym.spectredao.net)) et affiche sa fiche
+3. le bot demande **le pseudo Telegram** à afficher
+4. le nœud apparaît aussitôt dans `/nodes`
+
+Raccourci : `/ajouter 1234` donne directement le numéro. Celui qui déclare le nœud est
+considéré comme son opérateur : le bot ne vérifie pas la propriété. Seul celui qui a
+inscrit un nœud peut le retirer (`/retirer 1234`). Un nœud déjà listé est refusé, et une
+même personne peut inscrire 10 nœuds au plus.
+
+Un nœud qui n'est plus bondé disparaît du message (il est signalé dans les logs du bot).
+
+### Liste d'origine (admin)
+
+[nodes.json](data/nodes.json) garde la liste tenue à la main, versionnée dans git :
+une ligne `{ "user": "@pseudo", "node_id": 1234 }` sous `nodes` (facultatif : `name`,
+affiché seulement si le nœud ne publie pas de nom). Les anciennes listes `mixnodes` et
+`gateways`, avec `idkey` (clé d'identité) au lieu de `node_id`, sont toujours lues.
+Ces nœuds ne peuvent pas être retirés avec `/retirer`.
+
+Les nœuds inscrits avec `/ajouter` sont dans un fichier à part, écrit par le bot :
+`state/inscrits.json` (volume Docker `state`, hors git).
+
+## Héberger le bot
+
+Installation, mise à jour et lancement sans Docker : voir [BUILD.md](BUILD.md).
+
+`nodes.json` est relu à chaque commande : après une modification, pas besoin de
+redémarrer le bot.

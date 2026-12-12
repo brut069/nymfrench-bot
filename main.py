@@ -9,8 +9,8 @@ from bot import TelegramBot
 NODES_FILE = "data/nodes.json"
 
 
-def main(telegramToken):
-    bot = TelegramBot(telegramToken, NODES_FILE)
+def main(telegramToken, inscritsFile):
+    bot = TelegramBot(telegramToken, NODES_FILE, inscritsFile)
     bot.startBot()
 
 
@@ -24,4 +24,7 @@ if __name__ == '__main__':
     if not TELEGRAM_TOKEN:
         sys.exit("TELEGRAM_TOKEN manquant (fichier .env)")
 
-    main(TELEGRAM_TOKEN)
+    # Nœuds inscrits par les opérateurs (/ajouter) : fichier écrit par le bot, hors git.
+    INSCRITS_FILE = os.getenv("INSCRITS_FILE", "state/inscrits.json")
+
+    main(TELEGRAM_TOKEN, INSCRITS_FILE)

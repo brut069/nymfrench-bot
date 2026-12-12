@@ -30,6 +30,17 @@ docker compose up -d --build
 docker compose logs -f --tail 50
 ```
 
+### Sauvegarder les inscriptions
+
+Les nœuds inscrits par les opérateurs (`/ajouter`) sont dans le volume Docker `state`,
+qui survit aux rebuilds et aux `git pull`. Pour en garder une copie :
+
+```bash
+docker compose cp nymfrench-bot:/app/state/inscrits.json ./inscrits-$(date +%F).json
+```
+
+Ne pas lancer `docker compose down -v` : `-v` efface le volume, donc les inscriptions.
+
 ### Sans Docker
 
 Python 3.10 ou plus :

@@ -12,7 +12,8 @@ RUN pip install -r requirements.txt
 COPY *.py ./
 COPY data/ ./data/
 
-RUN useradd --system --no-create-home bot
+RUN useradd --system --no-create-home bot \
+    && mkdir -p /app/state && chown bot /app/state
 USER bot
 
 CMD ["python", "main.py"]

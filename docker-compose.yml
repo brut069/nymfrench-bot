@@ -6,8 +6,13 @@ services:
     env_file: .env
     volumes:
       - ./data/:/app/data/:ro
+      # Nœuds inscrits avec /ajouter (state/inscrits.json) : survit aux rebuilds
+      - state:/app/state
     logging:
       driver: json-file
       options:
         max-size: "5m"
         max-file: "3"
+
+volumes:
+  state:
