@@ -1,11 +1,13 @@
-version: "3.3"
-
-
 services:
   nymfrench-bot:
-    image: notrustverify/ntv-bot:nymfrench-bot
+    build: .
+    image: nymfrench-bot:latest
     restart: unless-stopped
     env_file: .env
     volumes:
-      - ./data/:/app/data/
-
+      - ./data/:/app/data/:ro
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"

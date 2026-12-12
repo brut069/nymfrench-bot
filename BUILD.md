@@ -2,8 +2,7 @@
 
 ### Pre-requisites
 
-- docker
-- docker-compose
+- docker (avec le plugin `docker compose`)
 - Telegram bot
 
 Follow this [doc](https://core.telegram.org/bots#6-botfather) about how to create a bot
@@ -15,11 +14,29 @@ Follow this [doc](https://core.telegram.org/bots#6-botfather) about how to creat
 ### Getting started
 
 ```bash
-git clone https://github.com/notrustverify/nymfrench-bot.git
-cd ntv-bot
+git clone https://github.com/brut069/nymfrench-bot.git
+cd nymfrench-bot
 cp .env.example .env
-
 ```
 In `.env` file, modify the value `TELEGRAM_TOKEN` by the token generated from [Botfather](https://t.me/botfather)
 
 Start the bot `docker compose up -d --build`
+
+### Mettre à jour
+
+```bash
+git pull
+docker compose up -d --build
+docker compose logs -f --tail 50
+```
+
+### Sans Docker
+
+Python 3.10 ou plus :
+
+```bash
+python -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+python main.py
+```

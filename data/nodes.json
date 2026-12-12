@@ -5,6 +5,12 @@
    "link": "https://medium.com/notrustverify/vous-voulez-d%C3%A9l%C3%A9guer-sur-nym-voici-comment-choisir-un-mixnode-pour-d%C3%A9l%C3%A9guer-ses-nym-96c3b2b31de0"
   }
 ],
+"nodes": [
+  { "user": "@zBlaxx", "node_id": 33 },
+  { "user": "@zBlaxx", "node_id": 867 },
+  { "user": "@zBlaxx", "node_id": 1682 },
+  { "user": "@zBlaxx", "node_id": 2561 }
+],
 "mixnodes": [
   {
     "idkey": "APxUbCmGp4K9qDzvwVADJFNu8S3JV1AJBw7q6bS5KN9E",
